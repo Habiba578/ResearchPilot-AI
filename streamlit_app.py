@@ -1,23 +1,8 @@
 
 import json
 import html
-import os
 import streamlit as st
 import pandas as pd
-
-# ==================================================
-# PUBLIC DEMO CONFIGURATION
-# ==================================================
-
-try:
-    PUBLIC_DEMO_MODE = (
-        str(st.secrets.get("PUBLIC_DEMO_MODE", "false")).lower()
-        == "true"
-    )
-except Exception:
-    PUBLIC_DEMO_MODE = (
-        os.getenv("PUBLIC_DEMO_MODE", "false").lower() == "true"
-    )
 
 from tools.report_generator import generate_pdf_report
 from agent.react_agent import ResearchAgent
@@ -476,13 +461,7 @@ st.title("🔬 ResearchPilot AI")
 st.caption(
     "Custom ReAct & Self-Reflection Academic Research Assistant"
 )
-if PUBLIC_DEMO_MODE:
-    st.info(
-        "Public UI Demonstration Mode: "
-        "This deployment demonstrates the application interface. "
-        "Full AI execution with Ollama Granite is available "
-        "in the local version."
-    )
+
 
 # ==================================================
 # PAGE 1: DASHBOARD
@@ -577,17 +556,7 @@ elif page == "New Research":
         placeholder="e.g. Generative AI in Education OR 25 * 4 + 10"
     )
 
-    if PUBLIC_DEMO_MODE:
-      st.info(
-          "Live AI execution is disabled in this public demonstration. "
-          "Please use the local application for Granite/Ollama execution."
-        )
-
-    if st.button(
-       "🚀 Start Research",
-       type="primary",
-       disabled=PUBLIC_DEMO_MODE
-    ):
+    if st.button("🚀 Start Research", type="primary"):
 
         if not query.strip():
 
