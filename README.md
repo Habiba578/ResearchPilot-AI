@@ -5,7 +5,7 @@
 
 ResearchPilot AI is an AI-powered academic research assistant designed to search, organize, validate, and analyze academic research papers.
 
-The system implements a custom ReAct (Reasoning and Acting) agent architecture with a self-reflection mechanism, source validation, and error recovery.
+The system implements a custom ReAct (Reasoning and Acting) agent architecture with a self-reflection mechanism, academic source validation, and error recovery.
 
 It uses a locally running Large Language Model (LLM) through Ollama to support agent decision-making and tool selection.
 
@@ -13,8 +13,8 @@ It uses a locally running Large Language Model (LLM) through Ollama to support a
 
 - Search academic research papers using the OpenAlex API.
 - Retrieve paper titles, authors, publication years, DOI information, and citation counts.
-- Custom ReAct agent architecture.
-- Local LLM integration using Ollama.
+- Custom ReAct agent architecture without relying on LangChain for the agent workflow.
+- Local LLM integration using Ollama and Granite 3.3 2B.
 - Self-reflection to identify missing information and duplicate papers.
 - Academic source validation.
 - Error recovery with limited retry attempts.
@@ -58,23 +58,24 @@ The project is organized into the following modules:
 - Ollama installed and running locally.
 - Granite 3.3 2B model downloaded through Ollama.
 - Python dependencies listed in `requirements.txt`.
+- OpenAlex API key.
 
 ## Installation
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/Habiba578/ResearchPilot-AI.git
 cd ResearchPilot-AI
 ```
 
-### 2. Create a virtual environment
+### 2. Create a Virtual Environment
 
-```bash
+```powershell
 python -m venv venv
 ```
 
-### 3. Activate the virtual environment
+### 3. Activate the Virtual Environment
 
 Windows PowerShell:
 
@@ -82,15 +83,36 @@ Windows PowerShell:
 .\venv\Scripts\Activate.ps1
 ```
 
-### 4. Install Python dependencies
+### 4. Install Python Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 5. Set up the local LLM
+### 5. Configure Environment Variables
 
-Install Ollama and download the required model:
+Create a `.env` file from the example:
+
+Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Add your OpenAlex API key and Ollama configuration to the `.env` file:
+
+```env
+OPENALEX_API_KEY=your_openalex_api_key_here
+
+OLLAMA_MODEL=granite3.3:2b
+OLLAMA_BASE_URL=http://localhost:11434
+```
+
+Keep your `.env` file private. Never upload API keys or secrets to GitHub.
+
+### 6. Set Up the Local LLM
+
+Install Ollama and download the required Granite model:
 
 ```bash
 ollama pull granite3.3:2b
@@ -98,15 +120,17 @@ ollama pull granite3.3:2b
 
 Make sure Ollama is running before starting the application.
 
-### 6. Run the application
+### 7. Run the Application
 
 ```bash
 streamlit run streamlit_app.py
 ```
 
+The application will open in your browser.
+
 ## Run Automated Tests
 
-Run the complete test suite:
+Run the complete test suite using:
 
 ```bash
 python -m pytest -v
@@ -114,7 +138,7 @@ python -m pytest -v
 
 ## Testing Status
 
-Latest local automated test results:
+Latest verified local automated test results:
 
 - Total tests: 18
 - Passed: 18
@@ -122,18 +146,43 @@ Latest local automated test results:
 
 All 18 automated tests passed in the latest local test run.
 
+The application has also been tested locally with Ollama and Granite 3.3 2B.
+
 ## Data Source
 
 Academic research paper data is retrieved through the OpenAlex API.
 
+The application uses this data to retrieve and analyze academic paper information, including titles, authors, publication years, DOI information, and citation counts.
+
+## Deployment
+
+The project source code is available on GitHub:
+
+https://github.com/Habiba578/ResearchPilot-AI
+
+A public Streamlit deployment is available for demonstrating the application's user interface.
+
+**Live Application:** https://researchpilot-ai-jut32ap6eso6sfz74cvad2.streamlit.app/
+**Local LLM Requirement:** Full AI functionality using Granite 3.3 2B requires Ollama to be installed and running on the local machine. The public Streamlit deployment cannot directly access the Ollama instance running on the developer's local computer.
+
 ## Project Status
 
-The core research search, custom ReAct workflow, local LLM integration, self-reflection, source validation, error recovery, research history, and report export features have been implemented.
+ResearchPilot AI has been successfully implemented and tested locally.
 
-The application and automated tests have been verified locally.
+The completed project includes:
 
-GitHub publishing and live deployment are pending.
+- Custom ReAct agent architecture.
+- Local LLM integration using Ollama and Granite 3.3 2B.
+- Tool execution with observation feedback.
+- Self-reflection and source validation.
+- Error recovery with limited retry attempts.
+- Research history management using SQLite.
+- Research report generation and export.
+- Interactive Streamlit user interface.
+- Automated test coverage.
 
-## License
+The source code is published on GitHub, and the public interface is deployed through Streamlit Community Cloud.
+
+## Academic Use
 
 This project is developed for academic and educational purposes.
